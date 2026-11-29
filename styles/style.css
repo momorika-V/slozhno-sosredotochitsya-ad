@@ -1,5 +1,350 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
+/* mobile first, темная основная */
+
+/* --- 1. общее --- */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size-text);
+  line-height: var(--line-height);
+  overflow-x: hidden; /* без скролла */
+}
+
+/* плашка за текстом */
+.title-decor {
+  background-color: var(--decor-bg-color);
+  color: var(--decor-text-color);
+  padding: 2px 4px;
+}
+
+/* для уголков */
+.decorated-zone {
+  position: relative;
+}
+
+/* сами уголки */
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--corner-color);
+}
+
+/* правый верхний */
+.decorated-zone::before {
+  top: var(--page-padding);
+  right: var(--page-padding);
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+/* левый нижний */
+.decorated-zone::after {
+  bottom: var(--page-padding);
+  left: var(--page-padding);
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+/* ссылки в тексте */
+.link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color); 
+}
+
+.link:hover {
+  border-bottom: 1px solid currentColor;
+}
+
+.link:focus-visible {
+  outline: none;
+  border: 1px solid currentColor; /* рамка по фокусу */
+}
+
+/* --- 2. шапка --- */
+
+.header {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* меню / h1 / текст */
+  height: 100vh;
+  min-height: var(--header-min-height); 
+  background-image: var(--page-bg-image); /* фон только в шапке */
+  background-position: center bottom; 
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: var(--page-padding);
+}
+
+/* надпись rec */
+.header__rec {
+  position: absolute;
+  top: 16px;
+  right: 48px;
+  display: var(--rec-display);
+  font-size: 1rem;
+}
+
+/* красная точка */
+.header__rec::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+}
+
+/* кнопки тем */
+.header__theme-menu-list {
+  display: flex;
+  gap: var(--gap-small);
+}
+
+.header__theme-menu-button {
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  text-transform: lowercase;
+}
+
+/* ховер кнопки */
+.header__theme-menu-button:hover {
+  border-color: var(--hover-border-color);
+}
+
+/* фокус кнопки */
+.header__theme-menu-button:focus-visible {
+  outline: none;
+  border-bottom-color: currentColor;
+}
+
+/* активная кнопка */
+.header__theme-menu-button_active {
+  border-color: currentColor;
+  pointer-events: none; /* отключить клик */
+}
+
+.header__subtitle {
+  font-weight: bold;
+}
+
+/* большой заголовок */
+.header__title {
+  align-self: center;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem); 
+  line-height: 0.83;
+  font-weight: bold;
+  color: var(--title-color);
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+/* блок с подзаголовками */
+.header__text {
+  align-self: end;
+  margin-bottom: var(--gap-large);
+}
+
+/* --- 3. контент --- */
+
+.content {
+  display: grid;
+  gap: var(--gap-large);
+  padding: var(--gap-large) var(--page-padding);
+}
+
+/* общая сетка секций */
+.section {
+  display: grid;
+  gap: var(--gap-medium);
+}
+
+.section__title {
+  font-size: var(--font-size-title);
+  color: var(--section-title-color);
+}
+
+/* заголовок галереи */
+.section__title.title-decor {
+  color: var(--decor-text-color);
+}
+
+.section__cards {
+  display: grid;
+  gap: var(--gap-medium); 
+}
+
+.section__subtitle {
+  font-size: var(--font-size-text);
+}
+
+/* карточка с текстом */
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--gap-small);
+}
+
+.card__title {
+  font-size: var(--font-size-text);
+  font-weight: bold;
+}
+
+/* не жирный */
+.card__title_regular {
+  font-weight: normal;
+}
+
+/* отступ между абзацами */
+.card__text + .card__text {
+  margin-top: var(--gap-small);
+}
+
+/* --- 4. галерея --- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr; /* мобилка: 1 колонка */
+  gap: var(--gap-medium); 
+}
+
+.gallery__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- 5. футер --- */
+
+.footer {
+  display: grid;
+  place-items: center; /* центр по осям */
+  height: 100vh;
+  min-height: 400px; 
+  padding: var(--page-padding);
+}
+
+.footer__title {
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  line-height: 0.83;
+  font-weight: bold;
+  color: var(--title-color);
+  text-shadow: 2px 2px 0 var(--accent-color); /* тень тоньше */
+}
+
+/* --- 6. адаптив --- */
+
+/* кнопки столбиком */
+.header__theme-menu {
+  justify-self: end;
+  margin-top: 24px; 
+}
+
+.header__theme-menu-list {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* планшет */
+@media (min-width: 768px) {
+
+  .header__text {
+    justify-self: end; 
+    max-width: 50%;
+  }
+
+  /* 1fr и 3fr */
+  .section {
+    grid-template-columns: 1fr 3fr;
+  }
+
+  /* без колонок */
+  .section_type_causes,
+  .section_type_gallery {
+    grid-template-columns: 1fr;
+  }
+
+  /* сетка галереи */
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 82fr 99fr 135fr; /* пропорции */
+    aspect-ratio: 1 / 1.05; 
+  }
+
+  .gallery__image {
+    height: 100%;
+    object-fit: cover; /* чтобы не плющило */
+  }
+
+  /* расстановка картинок */
+  .gallery__image:nth-child(1) {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .gallery__image:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .gallery__image:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2 / 4;
+  }
+
+  .gallery__image:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .gallery__image:nth-child(5) {
+    grid-column: 2 / 4;
+    grid-row: 3;
+  }
+
+  /* заголовки крупнее */
+  .header__title,
+  .footer__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
+
+/* десктоп */
+@media (min-width: 1024px) {
+
+  /* кнопки по центру */
+  .header__theme-menu {
+    justify-self: center;
+    margin-top: var(--page-padding); 
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+  }
+
+  /* левая колонка 315px */
+  .section {
+    grid-template-columns: 315px 1fr; 
+  }
+
+  /* фикс ширины текста */
+  .header__text {
+    width: 491px; 
+    max-width: none;
+    margin-bottom: var(--page-padding);
+  }
+
+  .section_type_causes,
+  .section_type_gallery {
+    grid-template-columns: 1fr;
+  }
+
+  /* 3 карточки в ряд */
+  .section_type_causes .section__cards {
+    grid-template-columns: repeat(3, 1fr); 
+  }
 }
